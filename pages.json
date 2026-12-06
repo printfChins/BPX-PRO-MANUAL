@@ -6,7 +6,7 @@
       "id": "overview",
       "title": "裝置導覽",
       "heading": "認識 BPX PRO",
-      "summary": "從正面找到螢幕、操作按鈕和充電指示燈。選取圖旁的按鈕可查看各部位的用途。",
+      "summary": "將滑鼠移到標註可查看部位說明，觸控時可點按名稱。",
       "content": "## 開機\n按住右下角按鈕開機。看到 `BOOT SYSTEM` 後放開，等候主畫面出現。\n\n[[preview:boot]]\n\n## 量測轉速\n裝上陀螺，等左上顯示 `LOADED` 後再量測。主畫面的 `SP` 顯示本發截至當下的最高轉速。\n\n[[preview:main]]"
     },
     {

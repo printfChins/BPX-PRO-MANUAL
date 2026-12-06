@@ -11,70 +11,60 @@ const imageUrl = path => new URL(`./assets/${path}`, import.meta.url).href;
 
 const parts = [
   {
-    id: 'screen', title: '螢幕', location: '正面左上',
-    text: '160 × 80 TFT 顯示轉速、曲線、量測歷史與設定。主畫面上方可查看裝載狀態、藍牙和電量。',
+    id: 'screen', title: 'TFT 螢幕',
+    text: '顯示轉速、曲線、歷史紀錄與設定。主畫面上方可查看裝載狀態、藍牙和電量。',
   },
   {
-    id: 'button', title: '操作按鈕', location: '正面右下',
-    text: '短按換頁。在主畫面、曲線或歷史頁按住約 1 秒後放開可開啟功能選單，持續按住約 2 秒可進入關機倒數。在選單內按住約 1 秒可確認。',
+    id: 'button', title: '多功能按鈕',
+    text: '短按換頁。在主要頁面按住約 1 秒後放開可開啟功能選單，持續按住約 2 秒可進入關機倒數。在選單內長按可確認。',
   },
   {
-    id: 'led', title: '充電指示燈', location: '正面右上',
-    text: '右上的圓形部位是充電指示燈。接上充電線後，可從這個位置查看充電提示。',
+    id: 'led', title: '充電指示燈',
+    text: '接上充電線後，可由此查看充電狀態。',
   },
 ];
 
-function deviceGuide(hasQuickStart) {
+function deviceGuide() {
   const guide = element('section', 'device-guide');
   guide.setAttribute('aria-label', '裝置正面導覽');
   const drawing = element('div', 'device-drawing');
-  const art = element('div', 'device-art');
   const outline = element('img', 'device-outline');
   outline.src = imageUrl('device.svg');
-  outline.alt = 'BPX PRO 正面。左上螢幕，右下操作按鈕，右上充電指示燈。';
+  outline.alt = 'BPX PRO 正面。左上 TFT 螢幕，右下多功能按鈕，右上充電指示燈。';
   outline.width = 752;
   outline.height = 620;
   const lcd = element('img', 'device-lcd');
-  lcd.src = imageUrl('screens/main.png');
+  lcd.src = imageUrl('screens/boot.png');
   lcd.alt = '';
   lcd.width = 160;
   lcd.height = 80;
-  art.append(outline, lcd);
-  drawing.append(art);
+  drawing.append(outline, lcd);
 
-  const notes = element('div', 'device-notes');
-  const selectors = element('div', 'part-selectors');
-  selectors.setAttribute('role', 'group');
-  selectors.setAttribute('aria-label', '選擇部位');
-  const description = element('div', 'part-description');
-  description.setAttribute('aria-live', 'polite');
-  const location = element('p', 'part-location');
-  const title = element('h2', 'part-title');
-  const detail = element('p', 'part-detail');
-  description.append(location, title, detail);
-  notes.append(selectors, description);
-  if (hasQuickStart) {
-    const start = element('a', 'button button-primary quick-link', '快速上手');
-    start.href = '#quick-start';
-    notes.append(start);
-  }
-  const controls = [];
-  function select(part) {
-    for (const control of controls) control.setAttribute('aria-pressed', String(control.dataset.part === part.id));
-    location.textContent = part.location;
-    title.textContent = part.title;
-    detail.textContent = part.text;
-  }
   for (const part of parts) {
-    const label = element('button', 'part-selector', part.title);
-    label.type = 'button';
-    label.dataset.part = part.id;
-    label.addEventListener('click', () => select(part));
-    controls.push(label);
-    selectors.append(label);
+    const callout = element('div', 'part-callout');
+    callout.dataset.part = part.id;
+    const leader = element('span', 'part-leader');
+    leader.setAttribute('aria-hidden', 'true');
+    const target = element('span', 'part-target');
+    target.setAttribute('aria-hidden', 'true');
+    const description = element('details');
+    description.setAttribute('name', 'device-parts');
+    description.append(element('summary', 'part-label', part.title), element('p', 'part-detail', part.text));
+    callout.append(leader, target, description);
+
+    callout.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') description.open = true;
+    });
+    callout.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') description.open = false;
+    });
+    target.addEventListener('click', () => { description.open = !description.open; });
+    description.addEventListener('keydown', event => {
+      if (event.key === 'Escape') description.open = false;
+    });
+    drawing.append(callout);
   }
-  select(parts[0]);
-  guide.append(drawing, notes);
+  guide.append(drawing);
   return guide;
 }
 
@@ -170,17 +160,17 @@ function appendInline(parent, text) {
   parent.append(text.slice(start));
 }
 
-export function renderArticle(article, page, pages) {
+export function renderArticle(article, page) {
   const heading = element('h1', 'chapter-heading', page.heading);
   heading.tabIndex = -1;
   article.replaceChildren(heading);
   if (page.summary) {
     const summary = page.id === 'overview'
-      ? page.summary.replace('選取圖上的標記即可查看各部位的用途。', '選取圖旁的按鈕可查看各部位的用途。')
+      ? page.summary.replace(/選取圖(?:上的標記即可|旁的按鈕可)查看各部位的用途。/, '將滑鼠移到標註可查看說明，觸控時可點按名稱。')
       : page.summary;
     article.append(element('p', 'chapter-summary', summary));
   }
-  if (page.id === 'overview') article.append(deviceGuide(pages.some(item => item.id === 'quick-start')));
+  if (page.id === 'overview') article.append(deviceGuide());
   const blocks = contentBlocks(page.content);
   const hasPreviews = blocks.some(block => block.ids?.some(id => media.has(id)));
   const copy = element('div', 'copy');

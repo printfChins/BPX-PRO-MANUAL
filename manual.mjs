@@ -13,6 +13,7 @@ const editorStatus = byId('editor-status');
 const fields = Object.fromEntries(['title', 'heading', 'summary', 'content'].map(key => [key, byId(`edit-${key}`)]));
 const dataUrl = new URL('./pages.json', import.meta.url);
 const storageKey = `bpx-pro-manual:${new URL('./', dataUrl).pathname}`;
+const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const contentAnchor = '#manual.content';
 
 let published;
@@ -53,7 +54,7 @@ function render(focus = false) {
   const version = byId('firmware-version');
   version.textContent = `韌體 ${published.firmware}`;
   version.hidden = false;
-  const heading = renderArticle(article, page, pages);
+  const heading = renderArticle(article, page);
   article.hidden = false;
   if (focus) {
     heading.focus({ preventScroll: true });
@@ -93,6 +94,7 @@ function changed(message = '有尚未儲存的變更。') {
 }
 
 function openEditor() {
+  if (!localPreview) return;
   editing = { data: structuredClone(manual), id: activeId, dirty: false };
   renderEditor();
   reportEdit('');
@@ -245,15 +247,21 @@ async function load() {
     published = readManual(await response.json());
     manual = published;
     pageMessage.hidden = true;
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved) manual = readManual(JSON.parse(saved));
-    } catch {
-      pageMessage.textContent = '目前顯示網站發布版，本機分頁資料無法讀取。';
-      pageMessage.hidden = false;
+    if (localPreview) {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) manual = readManual(JSON.parse(saved));
+      } catch {
+        pageMessage.textContent = '目前顯示網站發布版，本機分頁資料無法讀取。';
+        pageMessage.hidden = false;
+      }
     }
     render();
-    byId('manage').disabled = false;
+    if (localPreview) {
+      const manage = byId('manage');
+      manage.disabled = false;
+      manage.hidden = false;
+    }
   } catch {
     pageMessage.textContent = '說明書載入失敗。請透過 GitHub Pages 或本機 HTTP 網址開啟。';
     pageMessage.hidden = false;
