@@ -43,13 +43,6 @@
       "heading": "電量、低電與關機",
       "summary": "查看估算電量，了解低電警示、充電中的主畫面與關機流程。",
       "content": "## 低電警示\n電量過低時進入該畫面，請及時充電。充至10%電量後將解除鎖定。\n\n[[preview:low-battery]]"
-    },
-    {
-      "id": "firmware",
-      "title": "韌體更新",
-      "heading": "更新 BPX PRO 韌體",
-      "summary": "更新 BPX PRO V1.0.2。支援型號驗證的裝置可用藍牙 OTA，較舊的 BPX PRO 可用 USB 安裝。",
-      "content": "## 建立藍牙連線\n用支援 Web Bluetooth 的桌面版 Chrome 或 Edge，從 HTTPS 或 localhost 開啟 BPX PRO 韌體更新頁。開始前等量測和資料儲存完成。以電池供電時，更新需至少 20% 電量。充電中的裝置也須先解除低電保護。\n\n1. 在裝置的 `FUNCTIONS` 選 `BLE CONNECT` 並長按。\n2. 在更新頁選 `藍牙 OTA`，點 `連線裝置`，再在瀏覽器清單選 `BEYBLADE_TOOL01`。\n3. 等網頁核對裝置型號。若已確認板子是 BPX PRO，但網頁提示缺少型號識別，請先用 USB 有線更新。\n\n[[preview:ble-connect]]\n\n## 藍牙 OTA 傳送與驗證\n1. 點 `使用內附韌體` 或 `選擇本機 .bin`，再點 `開始更新`。裝置與網頁會比對 BPX PRO 專用韌體標記。\n2. 裝置顯示 `UPDATING` 的接收進度，驗證完成前最多顯示 99%。看到 `CHECK FLASH` 時請保持連線，直到進度為 100% 且顯示 `DONE`。\n3. 顯示 `DONE` 後，裝置約 5 秒後重啟。若螢幕熄滅，按住電源鍵開機。可在 `FUNCTIONS` → `INFO` 查看 `FW VER`，確認是否更新至 V1.0.2。\n\n[[preview:ota]]\n\n## USB 有線更新\n用支援 Web Serial 的桌面版 Chrome 或 Edge 從 HTTPS 或 localhost 開啟更新頁。此方式使用網頁內附的完整映像，適用 BRD BPX PRO ESP32-C3／4 MB。\n\n1. 先確認板子是 BPX PRO。接上 USB 資料線，關閉佔用序列埠的程式。\n2. 選 `USB 有線`，點 `選擇序列埠並開始燒錄`，在瀏覽器選擇這台裝置的序列埠。\n3. 等網頁顯示 `燒錄完成` 再拔除資料線。開機後可從 `INFO` 確認韌體版本。\n\n[[preview:usb-update]]\n\nUSB 會寫入開機程式、分區表、OTA 初始資料及應用程式。相同分區配置下可保留裝置設定與歷史。從舊版 1,280 KiB OTA 分區配置升級前請先備份資料。"
     }
   ]
 }
