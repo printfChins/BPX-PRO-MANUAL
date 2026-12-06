@@ -6,43 +6,43 @@
       "id": "overview",
       "title": "裝置導覽",
       "heading": "認識 BPX PRO",
-      "summary": "將滑鼠移到標註可查看部位說明，觸控時可點按名稱。",
-      "content": "## 開機\n按住右下角按鈕開機。看到 `BOOT SYSTEM` 後放開，等候主畫面出現。\n\n[[preview:boot]]\n\n## 量測轉速\n裝上陀螺，等左上顯示 `LOADED` 後再量測。主畫面的 `SP` 顯示本發截至當下的最高轉速。\n\n[[preview:main]]"
+      "summary": "選取圖旁文字可查看各部位的用途。",
+      "content": ""
     },
     {
       "id": "quick-start",
       "title": "快速上手",
-      "heading": "開機與首次量測",
-      "summary": "使用右下角按鈕操作。主畫面、曲線與歷史三頁共用相同的換頁和長按手勢。",
-      "content": "## 開機\n按住右下角按鈕，看到 `BOOT SYSTEM` 後放開。開機完成會進入主畫面。\n\n[[preview:boot]]\n\n## 第一次量測\n1. 在主畫面裝上陀螺，確認左上角從 `WAIT` 切換為 `LOADED`。\n2. 發射後，在主畫面讀取 `SP` 的本發最高轉速。`HOLD` 表示量測結束，預設保留黃色峰值約 2.5 秒。\n3. 取下陀螺後，回到 `WAIT` 時仍可查看上一發峰值。再次裝載即可開始下一發。\n\n[[preview:main]]\n\n## 按鈕手勢\n- **短按** 在三個主要頁面循環，或在選單內移動選項。\n\n[[preview:navigation]]\n\n- **按住約 1 秒後放開** 在主畫面、曲線或歷史頁開啟 `FUNCTIONS`。看到長按箭頭就放開。\n- **在選單按住約 1 秒** 確認選項、進入子選單或儲存調整。選擇 `BACK` 可返回。\n\n[[preview:functions]]\n\n- **在三個主要頁面按住約 2 秒** 等螢幕出現 `POWER OFF` 三秒倒數後放開。倒數結束前再短按一次可取消。\n\n[[preview:power-off]]\n\n螢幕因閒置變暗時，先按一下恢復原本亮度，放開後再操作。可在 `AUTO SHUTDOWN` 的 `SCREEN DIM` 設定變暗前的閒置時間。\n\n[[preview:idle-settings]]"
+      "heading": "UI介面操作方式",
+      "summary": "",
+      "content": "## 開機\n按住右下按鈕看到 `BOOT SYSTEM` 後放開。\n\n[[preview:boot]]\n\n## 關機\n- **在三個主要頁面按住 2 秒** 等待顯示 `POWER OFF` 三秒倒數後關機。倒數中短按可取消關機。\n\n[[preview:power-off]]\n\n## 切換介面\n- **短按** 在三個主要頁面循環。\n\n[[preview:navigation]]\n\n## 設置介面\n- 按住約 1 秒後 看到動畫提示便可放開 \n- 短按切換選項，長按選取\n\n[[preview:functions]]"
     },
     {
       "id": "screens",
       "title": "介面介紹",
       "heading": "讀懂量測畫面",
-      "summary": "從 SP、曲線與歷史紀錄查看每次量測結果。",
-      "content": "## MAIN 主畫面\n中央 `SP` 數字是本發截至當下的最高轉速，單位是 RPM。底部轉速條每格 500 RPM，15,000 RPM 時填滿。\n\n- `WAIT` 等待裝載。完成一發後回到 `WAIT`，通常仍可在 `SP` 讀取上一發峰值。\n- `LOADED` 已確認裝載，可開始測速。\n- `HOLD` 本發已結束。畫面預設停留約 2.5 秒，`SP` 數字以黃色顯示峰值。\n\n右上角顯示藍牙圖示與電量。藍牙連線後圖示亮起，充電時電池圖示會有移動亮帶。\n\n[[preview:main]]\n\n## CURVE 曲線比較\n`CURVE` 顯示本次開機最近兩發已完成的曲線。黃色 `NEW` 是最新一發，橘色 `OLD` 是上一發。下方分別顯示兩發的峰值。\n\n兩條曲線的橫軸按圈數對齊，縱軸共用轉速尺度，每發最多顯示 32 圈。新紀錄完成後，原本的 `NEW` 會移到 `OLD`。重新開機後會從空白曲線開始。\n\n[[preview:curve]]\n\n## HISTORY 歷史紀錄\n`HISTORY` 顯示最近六筆已完成的峰值紀錄。左上角第 1 筆是最新一發，黃色數字是這六筆中最高的轉速。\n\n歷史儲存於裝置，重新開機後仍可查看。要查累積總筆數與歷史最高轉速，可從 `FUNCTIONS` 進入 `INFO`。\n\n[[preview:history]]"
+      "summary": "",
+      "content": "## MAIN 主畫面\n- `WAIT` 等待裝載或下一次量測。剛結束量測時仍可能保留上一發結果。\n- `LOADED` 已偵測到裝載，裝置準備量測。\n- `HOLD` 量測結束後，`SP` 旁的黃色數值暫時保留本次峰值。\n\n[[preview:main]]\n\n## CURVE 曲線比較\n`CURVE` 用相同座標尺度比較最近兩發。\n\n[[preview:curve]]\n\n## HISTORY 歷史紀錄\n`HISTORY` 顯示最近六筆峰值紀錄。\n\n[[preview:history]]"
     },
     {
       "id": "settings",
       "title": "功能與設定",
       "heading": "FUNCTIONS 與設定選單",
-      "summary": "從主要畫面按住約 1 秒後放開進入 FUNCTIONS。短按選項，長按確認。",
-      "content": "## FUNCTIONS 功能選單\n在主畫面、曲線或歷史頁按住約 1 秒後放開。短按移動選項，按住約 1 秒確認。開啟選單會暫停測速，請等這一發完成後再進入。\n\n[[preview:functions]]\n\n### BLE CONNECT\n長按確認 `BLE CONNECT`，裝置顯示 `CONNECTING` 並開始藍牙廣播。連線成功會回到主畫面。等候連線時可長按取消。斷線後要再次連線，請重新選取 `BLE CONNECT`。\n\n[[preview:ble-connect]]\n\n### SENSOR\n在 `SENSOR` 查看裝載與測速訊號、校準 `LOAD`，或調整並儲存 `SP IR` 功率。詳細操作見「感測與校準」。\n\n[[preview:sensor-overview]]\n\n### INFO\n`FW VER` 顯示裝置韌體版本，`SHOTS` 顯示已完成的累積發數，`MAX RPM` 顯示歷史最高轉速。長按返回 `FUNCTIONS`。\n\n[[preview:info]]\n\n## SETTINGS 設定選單\n在 `FUNCTIONS` 選 `SETTINGS`，長按進入。短按走訪 `BACK`、`SCREEN`、`BLUETOOTH`、`AUTO SHUTDOWN` 與 `FACTORY RESET`。\n\n[[preview:settings]]\n\n### SCREEN 螢幕\n選 `BRIGHTNESS` 並長按進入。每次短按提高 10 個百分點，100% 後回到 10%。再長按儲存並回到 `SCREEN`。選 `ROTATE 180` 長按可直接切換螢幕方向並儲存。\n\n[[preview:screen-settings]]\n\n### BLUETOOTH 藍牙\n`NAME` 顯示裝置名稱 `BEYBLADE_TOOL01`。選 `TX POWER` 並長按進入，短按在 0、+3、+6、+9 dBm 之間循環，再長按儲存。\n\n[[preview:bluetooth-settings]]\n\n### AUTO SHUTDOWN 省電\n選 `AUTO OFF` 或 `SCREEN DIM`，長按進入數值調整，再用短按切換。選好後長按儲存。\n\n- `AUTO OFF` 為 1–10 分鐘的自動關機等待時間，預設 5 分鐘。\n- `SCREEN DIM` 可設定閒置 15 秒、30 秒或 1 分鐘後調暗，預設 30 秒。\n\n[[preview:idle-settings]]\n\n### FACTORY RESET 恢復原廠設定\n選 `FACTORY RESET` 並長按約 1 秒。倒數 5 秒內，放開後再按一下可取消。\n\n倒數結束後，裝置會清除已儲存的設定與校準、量測歷史、累積發數及歷史峰值，然後重新開機。看到 `RESET COMPLETE` 時按一下回到主畫面。\n\n[[preview:factory-reset]]"
+      "summary": "從主要頁面長按進入 FUNCTIONS。短按切換選項，長按約 1 秒確認選項。",
+      "content": "### BLE CONNECT\n選取 `BLE CONNECT` 開始藍牙廣播。連線成功後回到主畫面，在等待連線時長按可取消。\n\n[[preview:ble-connect]]\n\n### SENSOR\n在 `SENSOR` 查看裝載與測速感測器的訊號，也能進行裝載IR校準和調整SP IR 功率。\n\n[[preview:sensor]]\n\n### INFO\n`FW VER`、`SHOTS`、`MAX RPM` 依序顯示韌體版本、累積紀錄筆數與歷史峰值。長按返回。\n\n[[preview:info]]\n\n## SETTINGS 設定選單\n從 `FUNCTIONS` 進入 `SETTINGS`。短按可捲動至各項設定。\n\n[[preview:settings]]\n\n### SCREEN 螢幕\n`BRIGHTNESS` 可從 10% 到 100% 循環調整。選 `ROTATE 180` 可切換螢幕方向。\n\n[[preview:screen-settings]]\n\n### BLUETOOTH 藍牙\n`TX POWER` 可選 0、3、6、9 dBm。預設 0 dBm 即可。\n\n[[preview:bluetooth-settings]]\n\n### AUTO SHUTDOWN 省電\n`AUTO OFF` 設定閒置 1~10 分鐘後關機。`SCREEN DIM` 設定 15 秒、30 秒或 1 分鐘後調暗。\n\n[[preview:idle-settings]]\n\n### FACTORY RESET 恢復原廠設定\n恢復原廠設定會清除設定及歷史。長按確認後有 5 秒倒數，倒數中短按可取消。\n\n[[preview:factory-reset]]"
     },
     {
       "id": "sensors",
       "title": "感測與校準",
       "heading": "SENSOR 與裝載校準",
       "summary": "在 SENSOR 檢查感測讀值、調整並儲存 SP IR 功率，或校準 LOAD 裝載門檻。",
-      "content": "## 進入 SENSOR\n在主畫面按住右下角按鈕約 1 秒，看到長按箭頭後放開。短按選到 `SENSOR`，再按住約 1 秒進入。\n\n- **上排** 左側是校準圖示，中間是 `SP IR` 功率設定，右側是返回。短按切換選項，長按確認。\n- **左側 `LOAD`** 底部數字是裝載感測讀值，黃色箭頭標出目前的判定門檻。裝上與取下陀螺時可比較讀值。\n- **右側 `SP`** 底部數字是測速感測器的即時讀值。中間的兩個圖示分別反映裝載與測速感測狀態。\n\n[[preview:sensor-overview]]\n\n## SP IR 功率調整與儲存\n1. 選到 `SP IR`，按住約 1 秒進入調整。\n2. 每次短按降低 5 個百分點，例如從 100% 降到 95%。降到 50% 後再短按會回到 100%。調整時可觀察右側 `SP` 讀值。\n3. 選好功率後，再按住約 1 秒儲存。例如設定 85%，看到 `SAVED 85%` 就表示已儲存。返回主畫面量測與重新開機時，都會使用已儲存的功率。\n\n[[preview:sensor]]\n\n若顯示 `SAVE ERROR`，裝置會沿用原先的功率。可長按重試，或短按返回 `SP IR`。\n\n## LOAD 裝載校準\n用空載與裝上陀螺時的兩組讀值，設定裝載感測的判定門檻。\n\n1. 短按選到左上角校準圖示，再按住約 1 秒進入。\n2. 顯示 `REMOVE` 時取下陀螺，保持空載並按住約 1 秒。等畫面切換成 `ATTACH` 後放開。\n3. 顯示 `ATTACH` 時裝上陀螺，保持穩定並再按住約 1 秒，直到進入測試畫面。\n4. 等待 `CHECKING` 結束。確認裝上陀螺時顯示 `LOADED`，取下時顯示 `EMPTY`。\n5. 短按開啟選項，選 `SAVE` 並按住約 1 秒。看到 `CALIBRATION OK` 後，按一下回到 `SENSOR`。\n\n[[preview:load-calibration]]\n\n若顯示 `UNSTABLE` 或 `CHECK LOAD`，按一下重新取樣。測試後也可選 `RESTART` 重做，或選 `CANCEL` 離開並保留原先門檻。若顯示 `SAVE FAILED`，按一下回到選項，再選 `SAVE` 並長按重試。\n\n要恢復測速，選右上角的返回箭頭並長按。回到 `FUNCTIONS` 後再選 `BACK` 並長按。"
+      "content": "## 感測器診斷\n- `LOAD` 顯示裝載感測的 ADC 讀值。裝上和取下陀螺時可比較讀值。\n- 計量條右側箭頭為裝載檢測門檻。\n- `SP` 顯示測速感測器的即時訊號。\n- 選取 `SP IR` 長按進入功率調整，如檢測**編碼盤黑色部分數值過低(顯示數值<2300)**，可適度降低功率減少反射率。\n\n[[preview:sensor]]\n\n## 校準 LOAD\n1. 選取左上方的校準圖示，長按進入。\n2. 畫面顯示 `REMOVE` 時取下陀螺，保持空載並按住約 1 秒取樣。\n3. 顯示 `ATTACH` 時裝上陀螺，保持穩定後再按住約 1 秒。\n4. 在測試畫面裝上與取下陀螺，確認 `LOADED` 和 `EMPTY` 能正確切換。\n5. 按下按鈕開啟選項，短按選 `SAVE` 並長按儲存。`RESTART` 重新校準，`CANCEL` 離開。\n\n[[preview:load-calibration]]"
     },
     {
       "id": "power",
       "title": "電力與充電",
       "heading": "電量、低電與關機",
       "summary": "查看估算電量，了解低電警示、充電中的主畫面與關機流程。",
-      "content": "## 電量與充電\n主畫面右上的百分比是估算剩餘電量。電量以 4.2 V 鋰電池的電壓曲線推估，充電時依 300 mAh 電池與 100 mA 充電電流的設定逐步更新。右上角實體燈和主畫面電池圖示可用來查看充電狀態。\n\n## 低電警示\n開機時估算電量為 8% 或以下，或使用中低於 5%，會啟動低電保護。`LOW BATT` 畫面顯示當前電壓，電池圖示閃爍 3 秒。\n\n- 閃爍結束時若偵測到充電，裝置會進入主畫面。低電保護期間暫停測速與藍牙。電壓達到恢復門檻並穩定 3 秒後，裝置會自動重啟以恢復操作。\n- 閃爍結束時若未偵測到充電，裝置會關機。若從充電中的低電主畫面拔線，電量仍低時會再次警示並關機。\n\n[[preview:low-battery]]\n\n## 手動關機\n在主畫面、曲線或歷史頁按住約 2 秒。若裝置還在量測或儲存，持續按住直到 `POWER OFF` 出現。倒數 3 秒內放開後再短按一次，可取消關機。\n\n[[preview:power-off]]\n\n## 閒置省電\n`SCREEN DIM` 時間到後，背光降到 5%。按一下可恢復原本亮度，放開後再操作。按鍵或穩定的裝載變化都會重新計時。\n\n閒置達 `AUTO OFF` 的設定時間，裝置會在可安全關機時進入三秒倒數。這兩項時間可從 `SETTINGS` → `AUTO SHUTDOWN` 調整。\n\n[[preview:idle-settings]]"
+      "content": "## 低電警示\n電量過低時進入該畫面，請及時充電。充至10%電量後將解除鎖定。\n\n[[preview:low-battery]]"
     },
     {
       "id": "firmware",
